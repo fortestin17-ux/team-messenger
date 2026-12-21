@@ -1,0 +1,271 @@
+{
+  "generatedAt": "2026-10-22T14:40:06.316Z",
+  "total": 46,
+  "groups": [
+    {
+      "group": "Auth",
+      "skills": [
+        {
+          "slug": "auth-company-routing",
+          "name": "auth-company-routing",
+          "description": "Port multi-company (multi-tenant) routing on one deployment and one domain — the company chosen by the URL path /c/{slug}, with the slug treated as a request that the server answers only for an active member, the 0/1/many decision after sign-in (sign out / redirect / chooser screen), a canonical path, company-scoped browser storage keys, and a full page load on company switch. Use when serving several companies or tenants from one frontend, or debugging data or cache leaking between tenants."
+        },
+        {
+          "slug": "auth-email-login",
+          "name": "auth-email-login",
+          "description": "Port email + password sign-in — the four-way failure classification (bad_credentials / rate_limited / network / unknown) that decides what the user is told, email normalisation so one address is one account, a local attempt throttle that only counts credential failures, deliberate non-disclosure of which emails exist, and a local-scope sign-out that does not end the session on the user's other devices. Use when building or debugging a login form, auth error messages, or sign-out behaviour."
+        },
+        {
+          "slug": "auth-google-oauth",
+          "name": "auth-google-oauth",
+          "description": "Port \"Sign in with Google\" — building an exact redirect URL from the live origin (the usual cure for redirect_uri_mismatch), reading the returned fragment before the auth client consumes it, telling a cancelled sign-in from a real error, keeping a recovery link from being mistaken for a sign-in, and refusing a valid Google account that has no membership. Use when adding, debugging or hardening OAuth / social sign-in in a dashboard."
+        },
+        {
+          "slug": "auth-password-recovery",
+          "name": "auth-password-recovery",
+          "description": "Port the forgot-password flow — a request step whose answer is identical whether or not the account exists, reading the recovery fragment before the auth client consumes it so a reset link cannot drop the user into the dashboard, an expired-link outcome told apart from a real error, a password report that shows every unmet rule at once, and a global sign-out after the change. Use when adding or debugging password reset, recovery links, or set-new-password screens."
+        },
+        {
+          "slug": "auth-role-guard",
+          "name": "auth-role-guard",
+          "description": "Port the runtime permission check — can(user, module, action) with the manager rule (any grant on a module means full CRUD inside it), a display role that differs from the account role when staff hold full CRUD, module-admin checks that follow the grant rather than the role field, the three-step menu gate, audited refusals, and a DOM pass that disables rather than hides. Use when adding role checks, gating buttons, or debugging \"I can see it but cannot use it\" in a dashboard."
+        }
+      ]
+    },
+    {
+      "group": "Data",
+      "skills": [
+        {
+          "slug": "data-audit-log",
+          "name": "data-audit-log",
+          "description": "Port the append-only audit trail writer — entries that can never fail the write they describe, secrets redacted and bulk values summarised before anything is stored, before/after reduced to the fields that actually moved, denied actions recorded because a refusal is the only trace that someone tried, batched flushing with the rows kept on failure, and a bounded buffer that sheds oldest. Use when adding an audit trail, change history or compliance log to an application."
+        },
+        {
+          "slug": "data-backup-restore",
+          "name": "data-backup-restore",
+          "description": "Port whole-workspace JSON export and restore — secrets blanked on the way out, demo rows excluded, a document format marker so a foreign file is refused rather than half-applied, a restore that is planned and confirmed before anything is written, records before settings, blanked secrets never written back over live ones, and an explicit list of what a snapshot does NOT contain (auth users, storage objects, audit trail, tombstones, scores). Use when adding export/import, a restore flow, or a migration between projects."
+        },
+        {
+          "slug": "data-client-errors",
+          "name": "data-client-errors",
+          "description": "Port best-effort browser error reporting — a hard cap per page load, deduplication by fingerprint so one fault in a render loop is one row, a noise filter for ResizeObserver/cross-origin/aborted-fetch, credentials and emails scrubbed before anything leaves the browser, reporting that only starts once the workspace is known, and a re-entrancy guard so the reporter cannot report its own failure. Use when adding client error reporting, crash logging or telemetry to a web app."
+        },
+        {
+          "slug": "data-file-storage",
+          "name": "data-file-storage",
+          "description": "Port private-bucket file storage — object paths that mirror the record key so one RLS policy covers both, signed URLs minted on demand and never stored, server-side copies so one upload attached to several records gives each its own object (a shared path means one delete destroys all of them), \"bucket not created\" told apart from \"file too big\", and per-file results on a multi-upload. Use when adding attachments, private file storage or signed-URL downloads."
+        },
+        {
+          "slug": "data-pending-queue",
+          "name": "data-pending-queue",
+          "description": "Port the offline write queue — writes kept in browser storage when the server cannot be reached, retried only on network failures (a conflict or refusal would fail identically forever, so it is dropped and the server's copy wins), coalesced per record so only the final state is sent, flushed in order so a delete cannot overtake an edit, bounded by try count and storage quota, and keyed per company and per user. Use when adding offline support, a retry queue or optimistic writes."
+        },
+        {
+          "slug": "data-realtime-sync",
+          "name": "data-realtime-sync",
+          "description": "Port realtime sync done safely — treating realtime events as hints to re-read rather than as data, delta pulls that move the cursor only after the delta is applied, debounced coalescing of event bursts, a full re-read after any reconnect because missed events are invisible, exponential backoff while failing, polling as a safety net for a socket that is open but dead, and per-module retry. Use when wiring realtime subscriptions, a sync cursor, or background refresh in a dashboard."
+        },
+        {
+          "slug": "data-records-store",
+          "name": "data-records-store",
+          "description": "Port the one-table JSONB record store — every module's documents in one table keyed by workspace/app/module/id, reads that page to the end, delta reads with a 5-second overlap so rows committed out of order are never skipped, soft deletes that travel as tombstones so clients learn about them, server-assigned revisions with conflicts surfaced rather than overwritten, size-batched imports, and an in-memory cache that ignores stale writes. Use when designing a multi-module document store, a sync cursor, or an offline-capable cache."
+        }
+      ]
+    },
+    {
+      "group": "Expert",
+      "skills": [
+        {
+          "slug": "export-pdf-print",
+          "name": "export-pdf-print",
+          "description": "Port print-to-PDF without a PDF library — the browser's own renderer (which gets Korean, Vietnamese and Arabic right, unlike a 300 KB client-side library), a print stylesheet that stops rows and signature blocks splitting across pages, document.title set so the suggested file name is right, afterprint-based cleanup instead of a timer, images awaited so the logo is not an empty box, and an ops-only export gate. Use when adding PDF export, printing a report, or a print stylesheet."
+        },
+        {
+          "slug": "export-word-doc",
+          "name": "export-word-doc",
+          "description": "Port a downloadable Word document built from HTML — the Office namespaces and w:WordDocument block Word needs to open it as a document rather than a web page, a UTF-8 BOM so Korean and Vietnamese are not mojibake, escaped table building, a Blob download whose URL is revoked on the next tick (revoking synchronously cancels it in Firefox), and the same ops-only export gate as PDF. Use when adding a .doc export or an editable alternative to PDF."
+        }
+      ]
+    },
+    {
+      "group": "Header",
+      "skills": [
+        {
+          "slug": "header-clock",
+          "name": "header-clock",
+          "description": "Port the dashboard header clock — one app-wide clock built from a configured IANA time zone plus a ±720-minute offset, boundary-aligned ticking (no drift), and the date/time formatters the whole product shares (ymd, hm, \"any time\" dates stored as YYYY-MM-DD and compared at 23:59:59). Use when adding a header clock, fixing timezone-wrong timestamps, or implementing deadline comparison in a dashboard."
+        },
+        {
+          "slug": "header-global-search",
+          "name": "header-global-search",
+          "description": "Port the header search box — one scorer shared by every module (exact > prefix > contains, weighted by field), AND semantics across words, per-module result grouping with caps, safe <mark> highlighting, and the `/` hotkey that does not steal focus while the user is typing. Use when adding or fixing global search, a command palette, quick-find or a filter box in a dashboard."
+        },
+        {
+          "slug": "header-language-switcher",
+          "name": "header-language-switcher",
+          "description": "Port the dashboard header's flag language switcher — 11 locales (en/zh/ar/vi/yue/pa/el/it/hi/tl/ko) drawn as inline SVG flags, endonym labels, RTL for Arabic, browser-preference detection with a zh-Hant→Cantonese rule, and a persisted choice. Use when adding or debugging a language picker, flag strip, locale selector or RTL switch in any web dashboard (vanilla JS, React, Vue, Svelte)."
+        },
+        {
+          "slug": "header-notification-center",
+          "name": "header-notification-center",
+          "description": "Port the header bell — notifications that are DERIVED from live data instead of stored in a table, with stable per-item keys, per-viewer read marks, admin-only \"hide for good\" with JSON export first, role-split rules (overdue, due within 36h, pending approval, unrated, new assignment, unread comments, missing daily report, draft approvals, today's agenda) and danger/warn/brand ranking. Use when building or debugging a notification centre, alert badge, or \"unread\" counter in a dashboard."
+        },
+        {
+          "slug": "header-theme-mode",
+          "name": "header-theme-mode",
+          "description": "Port the header's day/night switch and the \"customer picks their background colour (3 options)\" palette setting — a data-theme + data-palette pair on <html>, CSS custom properties per palette/mode, persistence, an optional prefers-color-scheme follow, and a boot snippet that kills the flash of wrong theme. Use when adding or debugging dark mode, a theme toggle, or selectable background palettes in any web dashboard."
+        }
+      ]
+    },
+    {
+      "group": "Integration",
+      "skills": [
+        {
+          "slug": "integration-cloud-translate",
+          "name": "integration-cloud-translate",
+          "description": "Port on-demand translation of content (task titles, comments, categories) — the original stored with the language it was written in, viewing in that language costing nothing, any other language showing the original immediately and translating in the background into a cache on the record that every later reader shares, with one language per request, in-flight deduplication, batching, and a short-reply guard. Use when adding multilingual content, lazy translation or a per-record translation cache."
+        },
+        {
+          "slug": "integration-cloudflare-kv",
+          "name": "integration-cloudflare-kv",
+          "description": "Port snapshot storage in Cloudflare KV — token verification that catches an expired-but-valid token, put/get/delete on one key with the 25 MiB limit checked before the request, the envelope quirk where Cloudflare answers HTTP 200 with success:false, a Worker health ping authorised with the app's own token rather than the account API token, and eventual-consistency caveats. Use when storing application state in Cloudflare KV or wiring a settings-driven Cloudflare integration."
+        },
+        {
+          "slug": "integration-gemini-ai",
+          "name": "integration-gemini-ai",
+          "description": "Port an admin-entered AI API key with AES-256-GCM sealing at rest (PBKDF2-derived key, plaintext values from before sealing still readable), masked display, a health check stored as {ok, ms, at}, and a call wrapper that reports truncation, safety blocks, rate limits and unparsable JSON as distinct reasons instead of swallowing them. Use when storing a third-party API key entered in a UI, or when wiring Gemini / an LLM into a dashboard."
+        },
+        {
+          "slug": "integration-github-backup",
+          "name": "integration-github-backup",
+          "description": "Port snapshot backup to a file in a GitHub repository — UTF-8 safe base64, the sha fetch that makes an update possible and a stale sha a real conflict rather than a silent overwrite, a public-repo warning, size limits (the Contents API stops returning content above ~1 MB), and failure reasons split into badToken / rateLimited / notFound / conflict. Use when backing up application state to a git repo, or wiring a settings-driven GitHub integration."
+        },
+        {
+          "slug": "integration-google-drive",
+          "name": "integration-google-drive",
+          "description": "Port per-task Google Drive file exchange — a GIS token client with a non-interactive path that reuses a live token (and an interactive one only inside a click, so the popup is not blocked), a refresh margin so a token cannot expire mid-upload, one subfolder per task created on demand, multipart upload in a single request, a settings check that names exactly what is missing, and counterparty resolution for notifications. Use when adding Google Drive upload, OAuth token handling, or a shared-folder file exchange."
+        },
+        {
+          "slug": "integration-webhook-connector",
+          "name": "integration-webhook-connector",
+          "description": "Port outbound eventing — a BroadcastChannel bus that lets several dashboards on one origin hear each other's events for free while ignoring their own (no echo loop), a fire-and-forget webhook, and a list of connector targets each with its own URL, bearer key and event filter, with retries that back off on 5xx but never on a 4xx, abort timeouts, https enforcement, keys never rendered, and keys stripped from any snapshot. Use when sending events to other systems, adding webhooks, or syncing tabs of one app."
+        }
+      ]
+    },
+    {
+      "group": "Platform",
+      "skills": [
+        {
+          "slug": "platform-date-time-picker",
+          "name": "platform-date-time-picker",
+          "description": "Port the self-drawn deadline picker that replaces `<input type=\"datetime-local\">` — month and weekday names in the app's chosen language (not the browser's), a fixed-height 6x7 grid, a 24-hour clock with no AM/PM, min/max bounds, and an \"any time that day\" mode stored as a bare YYYY-MM-DD and compared at 23:59:59. Use when building a date picker, deadline field or calendar popup that must follow an in-app language setting."
+        },
+        {
+          "slug": "platform-dirty-guard",
+          "name": "platform-dirty-guard",
+          "description": "Port the \"unsaved changes\" guard for a screen made of many independent cards — per-card dirty state against a committed baseline, an aggregate count for the banner, Save-all that reports per-card outcomes instead of failing as a block, a navigation guard and a beforeunload binding. Use when a settings page, form page or editor needs unsaved-change tracking, a Save-all button, or a leave confirmation."
+        },
+        {
+          "slug": "platform-i18n-engine",
+          "name": "platform-i18n-engine",
+          "description": "Port the translation runtime — `{{var}}` interpolation, a language fallback chain that never prints a raw key mid-sentence, lazily loaded language packs, and an admin override layer that lets a manager reword any string from Settings without a deploy and without touching the shipped dictionary. Use when adding i18n to a dashboard, debugging missing translations, or building admin-editable UI text."
+        }
+      ]
+    },
+    {
+      "group": "Setting",
+      "skills": [
+        {
+          "slug": "notify-sound-alerts",
+          "name": "notify-sound-alerts",
+          "description": "Port per-trigger notification sounds and a relevance-gated spoken alert — WebAudio chimes with four presets, a settings model where an absent key means ON so deploying it changes nothing in existing workspaces, autoplay unlocking, a voice picker that filters macOS novelty voices and collapses duplicates, one utterance rather than two queued ones, and a relevance test so staff hear a chime for everything but a voice only for their own work. Use when adding notification sounds, spoken alerts or per-event sound settings."
+        },
+        {
+          "slug": "setting-admin-notice",
+          "name": "setting-admin-notice",
+          "description": "Port the single admin broadcast — one 280-character notice stored as a setting (no table, no fan-out job), shown red and first in every notification panel, with an optional expiry after which it simply stops being returned rather than being deleted, and an audit entry that keeps only the first 60 characters. Use when adding a system announcement, maintenance banner or admin broadcast to a dashboard."
+        },
+        {
+          "slug": "setting-brand",
+          "name": "setting-brand",
+          "description": "Port Settings › Brand — logo upload (4 MB ceiling, raster downscaled to 256 px, SVG kept as-is), company name, system name and tagline, with the rule that an empty stored value means \"use the default\" so one deployment serves several companies. Includes a draft/preview logo, a generated initial-badge fallback, favicon and document-title painting, and an audit entry that records that the logo changed rather than its bytes. Use when building white-label branding, a logo upload setting, or multi-tenant theming."
+        },
+        {
+          "slug": "setting-change-log",
+          "name": "setting-change-log",
+          "description": "Port Settings › Change history — the audit-trail viewer with before/after field diffs, filters by action, module, actor and date range, free-text search across the rendered summary, paging with a stable tiebreak, selection with bulk delete, and JSON/CSV export offered before anything is deleted. Use when building an audit log viewer, change history screen or activity feed for a dashboard."
+        },
+        {
+          "slug": "setting-daily-slots",
+          "name": "setting-daily-slots",
+          "description": "Port Settings › Daily report items — the boxes staff fill in each day, with a stable key and an editable label so renaming costs no migration, a due hour per slot that drives the \"not reported\" reminder, seed-on-first-edit, usage counts before a delete, bulk delete, reorder and restore-defaults. Use when making a fixed set of form sections (daily report slots, checklist steps, shift boxes) admin-editable without orphaning filed records."
+        },
+        {
+          "slug": "setting-demo-mode",
+          "name": "setting-demo-mode",
+          "description": "Port demo/sample-data mode — a visibility gate so demo rows reach administrators only (staff always see live data), an expiry DERIVED from stored timestamps so a closed tab cannot leave a workspace in demo, a countdown pill, server-side purge of the samples on the way out, and a write-back performed only by an admin session. Use when adding sample data, a demo/sandbox toggle, or a trial mode to a dashboard."
+        },
+        {
+          "slug": "setting-font",
+          "name": "setting-font",
+          "description": "Port Settings › Font — one stored key driving one CSS variable for the whole app, four shipped stacks (Default / Rounded / Serif / Compact) that each keep a CJK face in the chain, a live preview that is discarded if not saved, and a default that renders byte-identical to the pre-feature hard-coded stack. Use when adding a global font/typeface setting to a dashboard."
+        },
+        {
+          "slug": "setting-language-overrides",
+          "name": "setting-language-overrides",
+          "description": "Port Settings › Language — an admin rewords any UI string per language, stored as a layer over the shipped dictionary so the original is never lost, with the invariant that a blank or unchanged value is deleted rather than stored, plus search over key AND text, add-your-own keys, per-language clear, and JSON export/import. Use when building admin-editable UI text, per-tenant wording, or a translation override editor."
+        },
+        {
+          "slug": "setting-perf-items",
+          "name": "setting-perf-items",
+          "description": "Port Settings › Rating items — a task scoring scheme defined as configuration rather than code, where each item carries a maximum and an auto rule ('ontime' from the deadline, 'approved' from the final approval, or blank for a manual score), with clamped manual scores, a pending state that is not zero, a percentage recomputed from the live maximum, and guards before removing an item rescales every past score. Use when building configurable scoring, KPI weights, a rating rubric or a performance index."
+        },
+        {
+          "slug": "setting-permissions",
+          "name": "setting-permissions",
+          "description": "Port Settings › Permissions — a role × module × action grant matrix (read/create/update/delete) with per-role rows rather than per-account overrides, a first-run fallback that derives each role's grants from what its members can already do so nobody loses access on upgrade, write-implies-read, a manager rule where opening a module grants full CRUD, and a re-stamp of every account on save. Use when building an RBAC matrix, permission editor, or role-based access control for a dashboard."
+        },
+        {
+          "slug": "setting-sidebar-menu",
+          "name": "setting-sidebar-menu",
+          "description": "Port Settings › Sidebar control — reorder modules with up/down arrows, rename them, hide them, all on a draft that is written as one patch of MENU_ORDER + MENU_LABELS + MENUS, with admin-only modules protected from being hidden and a rename that clears itself when blank or identical to the shipped name. Use when building a reorderable menu editor, a nav customiser or per-workspace menu labels."
+        },
+        {
+          "slug": "setting-staff-master",
+          "name": "setting-staff-master",
+          "description": "Port Settings › Staff master — the people list every other module refers to by code, kept deliberately separate from login accounts and linked only by the account's empCode, with auto-derived Task-ID initials, inline base64 signatures for reports, deactivate-instead-of-delete, and the delete guards (never the last admin, never yourself, account removed before the record). Use when building an employee master, staff directory or person registry in a dashboard."
+        },
+        {
+          "slug": "setting-team-roles",
+          "name": "setting-team-roles",
+          "description": "Port the editable team list behind a Staff master's Team dropdown — a fixed enum customers can change, that seeds itself on first edit, keeps legacy values readable through an alias map, keeps a retired value selectable while any record still uses it, refuses to delete a team in use unless forced, and migrates records on rename. Use when turning a hard-coded list (teams, departments, categories, statuses) into an admin-editable one without orphaning stored data."
+        },
+        {
+          "slug": "setting-timezone",
+          "name": "setting-timezone",
+          "description": "Port Settings › Time zone — a short allow-list of IANA zones plus a ±720-minute nudge, validated rather than silently clamped, with the short label (ICT, ICT+5m, KST−30m) and the list of everything a change moves (Task IDs, the header clock, report dates, daily-slot reminders, deadline comparison). Use when adding a time-zone setting, debugging timestamps generated in the wrong zone, or offering a clock offset."
+        },
+        {
+          "slug": "setting-video-guide",
+          "name": "setting-video-guide",
+          "description": "Port the \"Video User Guide — URL or upload a video file (up to 200 MB)\" setting — a provider-aware URL parser (YouTube/Vimeo/Loom to a privacy-preserving embed), a 200 MB Storage upload that deliberately bypasses the small record-attachment limit, upload-then-repoint-then-delete ordering so a failed save never loses the playing guide, and a fresh signed URL per view. Use when adding a help video, onboarding walkthrough or tutorial setting to a dashboard."
+        },
+        {
+          "slug": "shell-layout-switch",
+          "name": "shell-layout-switch",
+          "description": "Port the \"switch side bar <-> top bar\" control and everything tangled with it — a persisted layout mode on html[data-layout], a persisted desktop collapse, a mobile drawer and a separate top-bar drawer, with the rule that the viewport decides what the rail button means. Use when adding a sidebar/topbar toggle, a collapsible rail, or a responsive nav drawer, or when fixing a stuck scrim or a rail that collapses on every menu click."
+        },
+        {
+          "slug": "shell-sidebar-nav",
+          "name": "shell-sidebar-nav",
+          "description": "Port the module registry that drives the sidebar, the permission matrix and the router at once — ordering that puts the admin's saved arrangement first and newly shipped modules after it, admin renames, a three-step visibility gate (adminOnly, master switch, role read grant), per-module unread badges, a landing module and a route guard, plus the version badge. Use when building a dashboard sidebar, a nav permission gate, or a reorderable menu."
+        },
+        {
+          "slug": "shell-toast-modal",
+          "name": "shell-toast-modal",
+          "description": "Port the dashboard's toast, modal and confirm primitives — toasts that dedupe a repeated message into a counter instead of stacking, severity-based durations, a modal stack with focus restore and an Escape binding, a promise-based confirm that always settles (including on scrim and Escape), and a Tab focus trap. Use when adding or fixing toasts, snackbars, dialogs, confirm prompts or modal focus handling in a dashboard."
+        }
+      ]
+    }
+  ]
+}

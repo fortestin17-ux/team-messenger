@@ -1,0 +1,31 @@
+#!/bin/sh
+# Keeps the committed skills.json in sync with the Skills/ folder.
+# Without this, adding a skill and forgetting `node build-skills.mjs` ships a
+# stale catalogue to Cloudflare Pages — exactly how 3b615d1 went out with 0 skills.
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+[ -f build-skills.mjs ] && [ -d Skills ] || exit 0
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: node not found — skipping skills.json regeneration" >&2
+  exit 0
+fi
+
+if ! node build-skills.mjs; then
+  echo "pre-commit: build-skills.mjs failed — commit aborted" >&2
+  exit 1
+fi
+
+git diff --quiet -- skills.json && exit 0
+
+# A path-limited commit (`git commit -- some/file`) builds its own temporary index,
+# so staging here would not reach the commit. Say so instead of pretending.
+if [ -n "$GIT_INDEX_FILE" ] && [ "${GIT_INDEX_FILE##*/}" != "index" ]; then
+  echo "pre-commit: skills.json was stale and has been regenerated, but this is a" >&2
+  echo "            path-limited commit — run 'git add skills.json' and commit it." >&2
+  exit 0
+fi
+
+git add skills.json
+echo "pre-commit: skills.json was stale — regenerated and staged."

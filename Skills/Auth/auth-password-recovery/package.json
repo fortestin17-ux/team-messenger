@@ -1,0 +1,34 @@
+{
+  "name": "@system-task/auth-password-recovery",
+  "version": "1.0.0",
+  "description": "Recovery link -> set new password \u2014 portable skill extracted from the Company Work Dashboard v3.4-22.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "exports": {
+    ".": "./scripts/index.js"
+  },
+  "files": [
+    "scripts",
+    "reference",
+    "SKILL.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node --check scripts/index.js"
+  },
+  "keywords": [
+    "skill",
+    "dashboard",
+    "auth",
+    "auth-password-recovery"
+  ],
+  "systemTask": {
+    "group": "auth",
+    "source": "src/features/auth/PasswordRecovery.tsx, src/main.ts"
+  }
+}

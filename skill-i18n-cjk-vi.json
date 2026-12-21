@@ -1,0 +1,278 @@
+{
+  "auth-company-routing": {
+    "ko": "하나의 배포와 도메인에서 다중 회사(멀티테넌트) 라우팅을 이식합니다. URL 경로 /c/{slug}로 회사를 선택하고, 서버는 활성 멤버에게만 해당 slug 요청을 응답합니다. 로그인 후 0/1/여러 회사에 따라 로그아웃·리디렉션·선택 화면을 처리하며, 정규 경로, 회사별 브라우저 저장소 키, 회사 전환 시 전체 페이지 로드를 포함합니다. 여러 테넌트를 한 프런트엔드에서 제공하거나 테넌트 간 데이터·캐시 누출을 디버깅할 때 사용합니다.",
+    "vi": "Chuyển cơ chế định tuyến đa công ty (multi-tenant) trên cùng một bản triển khai và tên miền. Công ty được chọn bằng đường dẫn /c/{slug}; máy chủ chỉ đáp ứng slug cho thành viên đang hoạt động. Bao gồm quyết định 0/1/nhiều công ty sau đăng nhập (đăng xuất/chuyển hướng/màn hình chọn), đường dẫn chuẩn, khóa lưu trữ trình duyệt theo công ty và tải lại toàn trang khi đổi công ty. Dùng khi phục vụ nhiều tenant từ một frontend hoặc xử lý rò rỉ dữ liệu/bộ nhớ đệm giữa tenant.",
+    "zh": "移植单次部署、单一域名下的多公司（多租户）路由。公司由 URL 路径 /c/{slug} 选择，服务器仅对有效成员响应相应 slug 请求；包括登录后针对 0/1/多个公司的退出、重定向或选择页决策、规范路径、公司范围的浏览器存储键，以及切换公司时完整加载页面。适用于一个前端服务多个租户，或排查租户间数据/缓存泄漏。",
+    "yue": "移植單次部署、單一網域下嘅多公司（多租戶）路由。公司由 URL 路徑 /c/{slug} 揀選，伺服器只會向有效成員回應相應 slug 請求；包括登入後按 0/1/多間公司作登出、重新導向或選擇畫面決策、規範路徑、公司範圍嘅瀏覽器儲存鍵，同埋轉公司時完整載入頁面。適合一個前端服務多個租戶，或排查租戶之間嘅資料／快取洩漏。"
+  },
+  "auth-email-login": {
+    "ko": "이메일+비밀번호 로그인을 이식합니다. bad_credentials / rate_limited / network / unknown의 4가지 실패 분류로 사용자 안내를 결정하고, 이메일 정규화로 한 주소를 한 계정으로 유지합니다. 자격 증명 실패만 세는 로컬 시도 제한, 존재하는 이메일을 노출하지 않는 설계, 다른 기기의 세션은 종료하지 않는 로컬 범위 로그아웃을 포함합니다. 로그인 폼, 인증 오류 메시지 또는 로그아웃 동작을 구현·디버깅할 때 사용합니다.",
+    "vi": "Chuyển luồng đăng nhập email + mật khẩu: phân loại lỗi bốn nhánh bad_credentials / rate_limited / network / unknown để quyết định thông báo; chuẩn hóa email để một địa chỉ chỉ là một tài khoản; giới hạn thử cục bộ chỉ đếm lỗi thông tin xác thực; không tiết lộ email nào tồn tại; và đăng xuất phạm vi cục bộ không kết thúc phiên trên thiết bị khác. Dùng khi xây dựng hoặc gỡ lỗi biểu mẫu đăng nhập, thông báo lỗi xác thực hay hành vi đăng xuất.",
+    "zh": "移植邮箱+密码登录：用 bad_credentials / rate_limited / network / unknown 四类失败决定用户提示；规范化邮箱以确保一个地址对应一个账户；本地尝试限流只统计凭据错误；刻意不泄露邮箱是否存在；本地范围退出不结束用户其他设备的会话。适用于构建或调试登录表单、认证错误消息及退出行为。",
+    "yue": "移植電郵+密碼登入：用 bad_credentials / rate_limited / network / unknown 四類失敗決定點樣提示用戶；規範化電郵，確保一個地址只對應一個帳戶；本地嘗試限流只計憑證錯誤；刻意唔透露電郵係咪存在；本地範圍登出唔會結束其他裝置嘅工作階段。適合建立或除錯登入表單、認證錯誤訊息同登出行為。"
+  },
+  "auth-google-oauth": {
+    "ko": "‘Sign in with Google’을 이식합니다. 현재 origin에서 정확한 리디렉션 URL을 만들어 redirect_uri_mismatch를 방지하고, 인증 클라이언트가 소비하기 전에 반환된 fragment를 읽습니다. 취소된 로그인과 실제 오류를 구분하고, 복구 링크를 로그인으로 오인하지 않으며, 멤버십이 없는 유효한 Google 계정은 거부합니다. 대시보드의 OAuth/소셜 로그인을 추가·디버깅·강화할 때 사용합니다.",
+    "vi": "Chuyển tính năng “Sign in with Google”: tạo URL chuyển hướng chính xác từ origin hiện tại để xử lý redirect_uri_mismatch; đọc fragment trả về trước khi auth client tiêu thụ; phân biệt hủy đăng nhập với lỗi thật; không nhầm liên kết khôi phục là đăng nhập; và từ chối tài khoản Google hợp lệ nhưng không có membership. Dùng khi thêm, gỡ lỗi hoặc gia cố OAuth/đăng nhập mạng xã hội trong dashboard.",
+    "zh": "移植“Sign in with Google”：根据当前 origin 构造精确重定向 URL（常用于解决 redirect_uri_mismatch）；在认证客户端消费前读取返回 fragment；区分取消登录与真实错误；避免把恢复链接误作登录；拒绝没有成员资格的有效 Google 账户。适用于添加、调试或加固仪表板 OAuth/社交登录。",
+    "yue": "移植「Sign in with Google」：按目前 origin 建立準確重新導向 URL（通常可解決 redirect_uri_mismatch）；喺認證客戶端讀取之前先讀回傳 fragment；分清取消登入同真正錯誤；避免將復原連結當成登入；拒絕冇 membership 嘅有效 Google 帳戶。適合新增、除錯或加固儀表板 OAuth／社交登入。"
+  },
+  "auth-password-recovery": {
+    "ko": "비밀번호 찾기 흐름을 이식합니다. 계정 존재 여부와 무관하게 동일하게 응답하는 요청 단계, 인증 클라이언트보다 먼저 복구 fragment를 읽어 재설정 링크가 사용자를 대시보드로 보내지 않게 하는 처리, 만료 링크와 실제 오류의 구분, 충족하지 못한 모든 규칙을 한 번에 보여 주는 비밀번호 보고서, 변경 후 전역 로그아웃을 포함합니다. 비밀번호 재설정·복구 링크·새 비밀번호 화면에 사용합니다.",
+    "vi": "Chuyển luồng quên mật khẩu: bước yêu cầu trả lời giống nhau dù tài khoản có tồn tại hay không; đọc recovery fragment trước auth client để liên kết đặt lại không đưa người dùng vào dashboard; phân biệt liên kết hết hạn với lỗi thật; báo cáo đồng thời mọi quy tắc mật khẩu chưa đạt; và đăng xuất toàn cục sau khi đổi. Dùng khi thêm hoặc gỡ lỗi đặt lại mật khẩu, liên kết khôi phục hay màn hình đặt mật khẩu mới.",
+    "zh": "移植忘记密码流程：无论账户是否存在，请求步骤都返回相同答案；在认证客户端消费前读取恢复 fragment，避免重置链接把用户带入仪表板；区分链接过期与真实错误；一次显示所有未满足的密码规则；修改后全局退出。适用于添加或调试密码重置、恢复链接和新密码设置页。",
+    "yue": "移植忘記密碼流程：無論帳戶存唔存在，請求步驟都回覆一樣；喺認證客戶端讀取之前先讀 recovery fragment，避免重設連結將用戶帶入儀表板；分清連結過期同真正錯誤；一次過顯示所有未符合嘅密碼規則；修改後全域登出。適合新增或除錯密碼重設、復原連結同設定新密碼畫面。"
+  },
+  "auth-role-guard": {
+    "ko": "런타임 권한 검사 can(user, module, action)을 이식합니다. 모듈의 어떤 권한이든 가진 관리자는 그 안에서 전체 CRUD를 갖는 규칙, 직원이 전체 CRUD를 가질 때 계정 역할과 다른 표시 역할, role 필드가 아닌 grant를 따르는 모듈 관리자 검사, 3단계 메뉴 게이트, 거부 감사 기록, 숨기지 않고 비활성화하는 DOM 패스를 포함합니다. 역할 검사·버튼 게이팅·권한 문제 디버깅에 사용합니다.",
+    "vi": "Chuyển kiểm tra quyền lúc chạy can(user, module, action): quy tắc manager có bất kỳ grant nào trên module thì có toàn bộ CRUD; vai trò hiển thị khác vai trò tài khoản khi staff có đủ CRUD; kiểm tra module-admin theo grant thay vì trường role; cổng menu ba bước; ghi audit các lần từ chối; và lượt quét DOM vô hiệu hóa thay vì ẩn. Dùng khi thêm kiểm tra vai trò, khóa nút hoặc gỡ lỗi quyền trong dashboard.",
+    "zh": "移植运行时权限检查 can(user, module, action)：经理在模块拥有任一授权即获得完整 CRUD；员工持有完整 CRUD 时显示角色可不同于账户角色；模块管理员检查依据 grant 而非 role 字段；三级菜单门控；审计被拒操作；DOM 遍历采用禁用而非隐藏。适用于添加角色检查、按钮门控或排查仪表板权限问题。",
+    "yue": "移植執行期權限檢查 can(user, module, action)：經理喺模組有任何 grant 就獲得完整 CRUD；員工有完整 CRUD 時顯示角色可以同帳戶角色唔同；模組管理員檢查跟 grant 而唔係 role 欄位；三級選單閘門；記錄被拒操作；DOM 掃描採用停用而唔係隱藏。適合新增角色檢查、按鈕閘門或排查儀表板權限問題。"
+  },
+  "data-audit-log": {
+    "ko": "추가 전용 감사 추적 writer를 이식합니다. 감사 기록 실패가 원래 쓰기를 실패시키지 않으며, 저장 전에 비밀을 제거하고 대량 값을 요약합니다. before/after는 실제 변경 필드로 축소하고, 시도 흔적이 유일한 거부 작업도 기록합니다. 실패 시 행을 보존하는 배치 flush와 오래된 항목부터 버리는 제한 버퍼를 포함합니다. 감사 추적·변경 이력·규정 준수 로그에 사용합니다.",
+    "vi": "Chuyển bộ ghi audit chỉ nối thêm: lỗi ghi audit không bao giờ làm hỏng thao tác được mô tả; bí mật được che và giá trị hàng loạt được tóm tắt trước khi lưu; before/after chỉ giữ trường thực sự thay đổi; hành động bị từ chối vẫn được ghi vì đó là dấu vết duy nhất; flush theo lô giữ lại hàng khi lỗi; bộ đệm có giới hạn loại bỏ mục cũ nhất. Dùng cho audit trail, lịch sử thay đổi hoặc nhật ký tuân thủ.",
+    "zh": "移植仅追加审计记录器：审计写入失败绝不影响其描述的原写入；存储前脱敏秘密并汇总批量值；before/after 仅保留实际变更字段；拒绝操作也要记录，因为这是尝试行为的唯一痕迹；批量刷新失败时保留行；有界缓冲区从最旧项开始丢弃。适用于审计轨迹、变更历史和合规日志。",
+    "yue": "移植只追加嘅審計記錄器：審計寫入失敗絕對唔會令原本操作失敗；儲存前遮蔽秘密並概括批量值；before/after 只保留真正改動欄位；被拒操作亦要記錄，因為呢個係有人嘗試過嘅唯一痕跡；批次 flush 失敗時保留資料列；有界緩衝區由最舊項開始丟棄。適合審計軌跡、變更歷史同合規日誌。"
+  },
+  "data-backup-restore": {
+    "ko": "전체 작업공간 JSON 내보내기·복원을 이식합니다. 내보낼 때 비밀은 비우고 데모 행은 제외하며, 외부 문서를 반쯤 적용하지 않고 거부하도록 형식 마커를 둡니다. 쓰기 전에 복원 계획과 확인을 거치고, 설정보다 레코드를 먼저 복원하며, 비워진 비밀로 실제 값을 덮지 않습니다. 스냅샷에 auth users, storage objects, audit trail, tombstones, scores가 없음을 명시합니다. 내보내기/가져오기·복원·프로젝트 마이그레이션에 사용합니다.",
+    "vi": "Chuyển xuất và khôi phục JSON toàn workspace: xóa trắng bí mật khi xuất, loại hàng demo, dùng dấu định dạng để từ chối tệp lạ thay vì áp dụng nửa chừng; lập kế hoạch và xác nhận trước khi ghi; khôi phục record trước setting; không ghi bí mật đã xóa trắng đè lên giá trị đang dùng; nêu rõ snapshot KHÔNG chứa auth users, storage objects, audit trail, tombstones, scores. Dùng cho export/import, khôi phục hoặc di chuyển dự án.",
+    "zh": "移植整个工作区的 JSON 导出与恢复：导出时清空秘密、排除演示行；使用文档格式标记拒绝外部文件，避免半应用；写入前规划并确认恢复；先恢复记录再恢复设置；不让已清空秘密覆盖在线值；明确快照不包含 auth users、storage objects、audit trail、tombstones、scores。适用于导入导出、恢复流程和项目迁移。",
+    "yue": "移植成個工作區嘅 JSON 匯出同復原：匯出時清空秘密、排除示範資料列；用文件格式標記拒絕外來檔案，避免套用到一半；寫入前先規劃同確認復原；先復原記錄再復原設定；唔會用已清空秘密覆蓋現有值；清楚列明快照唔包含 auth users、storage objects、audit trail、tombstones、scores。適合匯入匯出、復原流程同項目遷移。"
+  },
+  "data-client-errors": {
+    "ko": "최선형 브라우저 오류 보고를 이식합니다. 페이지 로드당 엄격한 상한, 렌더 루프의 동일 오류를 한 행으로 만드는 fingerprint 중복 제거, ResizeObserver/cross-origin/aborted-fetch 잡음 필터, 브라우저를 떠나기 전 자격 증명·이메일 제거를 포함합니다. 작업공간이 확인된 뒤에만 보고하고, reporter 자체 실패를 재보고하지 않도록 재진입을 막습니다. 클라이언트 오류 보고·충돌 로깅·telemetry에 사용합니다.",
+    "vi": "Chuyển báo lỗi trình duyệt best-effort: giới hạn cứng mỗi lần tải trang; khử trùng lặp theo fingerprint để một lỗi trong render loop chỉ thành một hàng; lọc nhiễu ResizeObserver/cross-origin/aborted-fetch; xóa thông tin xác thực và email trước khi dữ liệu rời trình duyệt; chỉ bắt đầu báo khi biết workspace; chặn tái nhập để reporter không báo lỗi của chính nó. Dùng cho client error reporting, crash logging hoặc telemetry.",
+    "zh": "移植尽力而为的浏览器错误上报：每次页面加载设硬上限；按 fingerprint 去重，使渲染循环中的同一故障只生成一行；过滤 ResizeObserver/cross-origin/aborted-fetch 噪声；数据离开浏览器前清除凭据和邮箱；仅在工作区确定后开始上报；以重入保护避免上报器报告自身故障。适用于客户端错误上报、崩溃日志和 telemetry。",
+    "yue": "移植盡力而為嘅瀏覽器錯誤上報：每次載入頁面設硬上限；按 fingerprint 去重，令 render loop 入面同一故障只產生一列；過濾 ResizeObserver/cross-origin/aborted-fetch 雜訊；資料離開瀏覽器前清除憑證同電郵；只喺確認工作區後先開始上報；用重入保護避免 reporter 上報自己嘅故障。適合客戶端錯誤上報、崩潰日誌同 telemetry。"
+  },
+  "data-file-storage": {
+    "ko": "비공개 bucket 파일 저장소를 이식합니다. object 경로를 레코드 키와 맞춰 하나의 RLS 정책이 둘 다 보호하게 하고, signed URL은 필요할 때만 발급하며 저장하지 않습니다. 여러 레코드에 붙인 업로드는 서버에서 각자 복사해 공유 경로 삭제로 모두 사라지는 일을 막습니다. ‘bucket 미생성’과 ‘파일 과대’를 구분하고 다중 업로드는 파일별 결과를 반환합니다. 첨부·비공개 저장소·signed-URL 다운로드에 사용합니다.",
+    "vi": "Chuyển lưu trữ tệp trong private bucket: đường dẫn object phản chiếu khóa record để một chính sách RLS bảo vệ cả hai; signed URL chỉ tạo khi cần và không lưu; bản sao phía server giúp một tệp gắn nhiều record có object riêng, tránh xóa một đường dẫn chung làm mất tất cả; phân biệt “bucket chưa tạo” với “tệp quá lớn”; trả kết quả từng tệp khi tải nhiều tệp. Dùng cho attachment, private file storage hoặc tải xuống bằng signed URL.",
+    "zh": "移植私有 bucket 文件存储：对象路径映射记录键，使一条 RLS 策略同时覆盖二者；signed URL 按需生成且从不存储；服务端复制让一个上传附加到多个记录时各有独立对象，避免删除共享路径而全部丢失；区分“bucket 未创建”和“文件过大”；多文件上传返回逐文件结果。适用于附件、私有文件存储和 signed-URL 下载。",
+    "yue": "移植私人 bucket 檔案儲存：object 路徑對應記錄鍵，令一條 RLS 政策同時保障兩者；signed URL 按需要先產生而且永不儲存；伺服器端複製令一個上載附加到多個記錄時各有獨立 object，避免刪除共用路徑令全部消失；分清「bucket 未建立」同「檔案太大」；多檔上載回傳逐檔結果。適合附件、私人檔案儲存同 signed-URL 下載。"
+  },
+  "data-pending-queue": {
+    "ko": "오프라인 쓰기 queue를 이식합니다. 서버에 연결할 수 없을 때 쓰기를 브라우저 저장소에 보관하고 네트워크 실패만 재시도합니다. 충돌·거부는 영구히 같으므로 버리고 서버 사본을 우선합니다. 레코드별로 합쳐 최종 상태만 보내며, 삭제가 편집을 추월하지 않도록 순서대로 flush합니다. 시도 횟수·저장 용량을 제한하고 회사·사용자별 키를 사용합니다. 오프라인 지원·재시도 queue·낙관적 쓰기에 사용합니다.",
+    "vi": "Chuyển hàng đợi ghi ngoại tuyến: giữ thao tác ghi trong bộ nhớ trình duyệt khi không tới được server; chỉ thử lại lỗi mạng, còn xung đột/từ chối sẽ luôn thất bại nên bị bỏ và bản server thắng; gộp theo record để chỉ gửi trạng thái cuối; flush theo thứ tự để delete không vượt edit; giới hạn số lần thử và quota lưu trữ; dùng khóa theo công ty và người dùng. Dùng cho hỗ trợ offline, retry queue hoặc optimistic write.",
+    "zh": "移植离线写入队列：无法连接服务器时把写入保存在浏览器存储；仅重试网络失败，冲突或拒绝会永久同样失败，因此丢弃并以服务器副本为准；按记录合并，仅发送最终状态；按序刷新，避免删除超越编辑；限制尝试次数与存储配额；按公司和用户设键。适用于离线支持、重试队列和乐观写入。",
+    "yue": "移植離線寫入佇列：連唔到伺服器時將寫入保留喺瀏覽器儲存；只重試網絡失敗，衝突或拒絕會永遠一樣失敗，所以丟棄並以伺服器副本為準；按記錄合併，只傳送最終狀態；依次序 flush，避免 delete 越過 edit；限制嘗試次數同儲存配額；按公司同用戶設鍵。適合離線支援、重試佇列同樂觀寫入。"
+  },
+  "data-realtime-sync": {
+    "ko": "실시간 이벤트를 데이터가 아닌 재조회 신호로 취급하고, delta 적용 후에만 cursor를 이동하며, burst debounce, 재연결 후 전체 재조회, 지수 backoff, 죽은 socket 대비 polling, 모듈별 재시도를 적용하는 안전한 realtime sync입니다.",
+    "vi": "Realtime sync an toàn: coi event là tín hiệu đọc lại chứ không phải dữ liệu; chỉ dời cursor sau khi áp dụng delta; debounce burst, đọc lại toàn bộ sau reconnect, exponential backoff, polling dự phòng socket mở nhưng chết và retry theo module.",
+    "zh": "安全移植实时同步：把事件视为重新读取的提示而非数据；应用 delta 后才移动 cursor；合并事件突发；重连后完整读取；使用指数 backoff、死 socket 的 polling 兜底和按模块重试。",
+    "yue": "安全移植即時同步：將事件當成重新讀取提示而唔係資料；套用 delta 後先移 cursor；合併事件爆發；重連後完整讀取；採用指數 backoff、死 socket 嘅 polling 後備同按模組重試。"
+  },
+  "data-records-store": {
+    "ko": "workspace/app/module/id로 키를 지정한 단일 JSONB 테이블 저장소입니다. 끝까지 paging하고 5초 overlap delta, tombstone soft delete, 서버 revision 충돌 노출, 크기별 import batch, stale write를 무시하는 메모리 cache를 포함합니다.",
+    "vi": "Kho record JSONB một bảng, khóa theo workspace/app/module/id: đọc phân trang đến hết, delta chồng 5 giây, soft delete truyền bằng tombstone, revision do server cấp và lộ conflict, import theo lô kích thước, cache bộ nhớ bỏ qua ghi cũ.",
+    "zh": "单表 JSONB 记录库，以 workspace/app/module/id 为键：读取分页至末尾；delta 查询重叠 5 秒；软删除以 tombstone 传播；服务器分配 revision 并显式报告冲突；按大小分批导入；内存 cache 忽略陈旧写入。",
+    "yue": "單表 JSONB 記錄庫，以 workspace/app/module/id 做鍵：分頁讀到尾；delta 查詢重疊 5 秒；soft delete 用 tombstone 傳播；伺服器分配 revision 並明確顯示衝突；按大小分批匯入；記憶體 cache 忽略過時寫入。"
+  },
+  "export-pdf-print": {
+    "ko": "PDF 라이브러리 대신 브라우저 renderer로 인쇄해 한·베·아랍어를 정확히 처리합니다. 행·서명 page split 방지 CSS, 올바른 파일명을 위한 document.title, afterprint 정리, 이미지 대기, ops 전용 export gate를 포함합니다.",
+    "vi": "In PDF bằng renderer trình duyệt để đúng tiếng Hàn/Việt/Ả Rập: CSS chống tách hàng và chữ ký, document.title cho tên tệp, dọn bằng afterprint, chờ ảnh và cổng export chỉ dành cho ops.",
+    "zh": "用浏览器 renderer 而非 PDF 库打印，正确处理韩语、越南语和阿拉伯语；包括防止行/签名跨页的 CSS、用于文件名的 document.title、afterprint 清理、等待图片及仅 ops 可用的导出门控。",
+    "yue": "用瀏覽器 renderer 而唔係 PDF library 打印，正確處理韓文、越文同阿拉伯文；包括防止資料列／簽名跨頁嘅 CSS、用作檔名嘅 document.title、afterprint 清理、等候圖片同只限 ops 嘅匯出閘門。"
+  },
+  "export-word-doc": {
+    "ko": "HTML 기반 Word 다운로드를 이식합니다. Office namespace와 w:WordDocument, UTF-8 BOM, escape된 표, 다음 tick에 URL을 revoke하는 Blob 다운로드(Firefox 동기 revoke 방지), PDF와 같은 ops 전용 gate를 포함합니다.",
+    "vi": "Tạo Word tải xuống từ HTML với Office namespace và w:WordDocument, UTF-8 BOM, bảng đã escape, Blob URL chỉ revoke ở tick kế tiếp để không hủy trên Firefox, cùng cổng chỉ-ops như PDF.",
+    "zh": "从 HTML 生成可下载 Word：加入 Office namespace 与 w:WordDocument、UTF-8 BOM、转义表格；Blob URL 在下一 tick 才 revoke，避免 Firefox 取消下载；沿用 PDF 的仅 ops 门控。",
+    "yue": "由 HTML 產生可下載 Word：加入 Office namespace 同 w:WordDocument、UTF-8 BOM、已 escape 表格；Blob URL 到下一 tick 先 revoke，避免 Firefox 取消下載；沿用 PDF 嘅只限 ops 閘門。"
+  },
+  "header-clock": {
+    "ko": "설정된 IANA time zone과 ±720분 offset을 쓰는 앱 공용 header clock입니다. 경계 정렬 tick으로 drift를 막고 ymd, hm 및 YYYY-MM-DD를 23:59:59로 비교하는 ‘any time’ formatter를 공유합니다.",
+    "vi": "Đồng hồ header toàn app dùng IANA time zone cấu hình + offset ±720 phút, tick căn ranh giới chống drift và formatter chung ymd, hm, ngày “any time” lưu YYYY-MM-DD rồi so tại 23:59:59.",
+    "zh": "应用级 header 时钟使用配置的 IANA time zone 与 ±720 分钟 offset；边界对齐 tick 防漂移，并共享 ymd、hm 及把 YYYY-MM-DD“任意时间”日期按 23:59:59 比较的 formatter。",
+    "yue": "全 app header 時鐘使用設定嘅 IANA time zone 加 ±720 分鐘 offset；邊界對齊 tick 防漂移，並共用 ymd、hm 同將 YYYY-MM-DD「any time」日期按 23:59:59 比較嘅 formatter。"
+  },
+  "header-global-search": {
+    "ko": "모든 모듈이 공유하는 scorer(exact > prefix > contains, 필드 가중치), 단어 간 AND, 모듈별 그룹·상한, 안전한 <mark> 강조, 입력 중 focus를 빼앗지 않는 `/` hotkey를 갖춘 header 검색입니다.",
+    "vi": "Ô tìm kiếm header dùng scorer chung (exact > prefix > contains, trọng số theo field), AND giữa các từ, nhóm và giới hạn theo module, highlight <mark> an toàn, phím `/` không cướp focus khi đang gõ.",
+    "zh": "header 搜索框采用全模块共享 scorer（exact > prefix > contains，字段加权）、词间 AND、按模块分组与上限、安全 <mark> 高亮，以及输入时不抢焦点的 `/` 快捷键。",
+    "yue": "header 搜尋框採用所有模組共用 scorer（exact > prefix > contains、欄位加權）、詞之間 AND、按模組分組同上限、安全 <mark> 標示，同埋輸入時唔搶焦點嘅 `/` 快捷鍵。"
+  },
+  "header-language-switcher": {
+    "ko": "inline SVG 국기와 endonym을 사용하는 11 locale(en/zh/ar/vi/yue/pa/el/it/hi/tl/ko) 전환기입니다. Arabic RTL, 브라우저 선호 감지, zh-Hant→Cantonese 규칙과 선택 저장을 포함합니다.",
+    "vi": "Bộ đổi 11 locale en/zh/ar/vi/yue/pa/el/it/hi/tl/ko bằng cờ SVG inline và endonym; hỗ trợ RTL tiếng Ả Rập, phát hiện ngôn ngữ trình duyệt với quy tắc zh-Hant→Cantonese và lưu lựa chọn.",
+    "zh": "语言切换器支持 11 个 locale（en/zh/ar/vi/yue/pa/el/it/hi/tl/ko），使用内联 SVG 旗帜和本族语名；含阿拉伯语 RTL、浏览器偏好检测、zh-Hant→Cantonese 规则及持久化选择。",
+    "yue": "語言切換器支援 11 個 locale（en/zh/ar/vi/yue/pa/el/it/hi/tl/ko），用 inline SVG 旗幟同本族語名稱；包括阿拉伯文 RTL、瀏覽器偏好偵測、zh-Hant→Cantonese 規則同持久化選擇。"
+  },
+  "header-notification-center": {
+    "ko": "테이블 저장 대신 live data에서 알림을 파생하며 안정적인 item key, viewer별 read mark, JSON export 후 admin 영구 숨김을 제공합니다. 역할별 overdue/36시간 내 마감/승인 대기/미평가/새 배정/unread comment/일보고 누락/draft 승인/오늘 일정 규칙과 danger>warn>brand 순위를 적용합니다.",
+    "vi": "Trung tâm thông báo suy ra từ live data thay vì lưu bảng: key ổn định, read mark theo viewer, admin “ẩn vĩnh viễn” sau JSON export; quy tắc theo vai trò cho quá hạn, hạn trong 36h, chờ duyệt, chưa chấm, giao mới, comment chưa đọc, thiếu báo cáo ngày, duyệt draft, lịch hôm nay và xếp danger/warn/brand.",
+    "zh": "通知由 live data 推导而非存表；采用稳定 item key、按查看者的 read mark，管理员永久隐藏前先 JSON 导出；按角色处理逾期、36 小时内到期、待批、未评分、新分配、未读评论、缺日报、草稿审批、今日议程，并按 danger/warn/brand 排序。",
+    "yue": "通知由 live data 推導而唔係存表；採用穩定 item key、按查看者嘅 read mark，管理員永久隱藏前先 JSON 匯出；按角色處理逾期、36 小時內到期、待批、未評分、新分配、未讀留言、欠日報、草稿審批、今日議程，並按 danger/warn/brand 排序。"
+  },
+  "header-theme-mode": {
+    "ko": "<html>의 data-theme + data-palette와 모드·팔레트별 CSS custom properties로 day/night 및 3개 배경색을 전환합니다. 선택 저장, 선택적 prefers-color-scheme 추종, 잘못된 테마 flash를 막는 boot snippet을 포함합니다.",
+    "vi": "Chuyển day/night và 3 màu nền bằng data-theme + data-palette trên <html> cùng CSS custom properties theo mode/palette; có lưu lựa chọn, tùy chọn theo prefers-color-scheme và boot snippet chống nháy sai theme.",
+    "zh": "通过 <html> 上的 data-theme + data-palette 及各模式/配色的 CSS custom properties 切换日夜模式和 3 种背景色；包含持久化、可选跟随 prefers-color-scheme 与消除错误主题闪烁的 boot snippet。",
+    "yue": "透過 <html> 嘅 data-theme + data-palette 同各模式／色盤嘅 CSS custom properties 切換日夜模式同 3 種背景色；包括持久化、可選跟 prefers-color-scheme 同消除錯誤主題閃爍嘅 boot snippet。"
+  },
+  "integration-cloud-translate": {
+    "ko": "원문과 작성 언어를 저장하고 같은 언어 조회는 무료로, 다른 언어는 즉시 원문을 표시한 뒤 record 공유 cache로 background 번역합니다. 요청당 한 언어, in-flight 중복 제거, batching, 짧은 답변 guard를 포함합니다.",
+    "vi": "Dịch nội dung theo nhu cầu: lưu bản gốc và ngôn ngữ viết; xem cùng ngôn ngữ không tốn phí, ngôn ngữ khác hiện bản gốc ngay rồi dịch nền vào cache chung trên record; mỗi request một ngôn ngữ, khử in-flight trùng, batching và guard câu trả lời ngắn.",
+    "zh": "按需翻译内容：保存原文及写作语言；同语言查看零成本，其他语言先立即显示原文，再后台翻译到记录共享 cache；每请求一种语言，并支持 in-flight 去重、batching 和短回复 guard。",
+    "yue": "按需要翻譯內容：儲存原文同寫作語言；同語言查看零成本，其他語言先即時顯示原文，再背景翻譯到記錄共用 cache；每個 request 一種語言，並支援 in-flight 去重、batching 同短回覆 guard。"
+  },
+  "integration-cloudflare-kv": {
+    "ko": "Cloudflare KV 단일 key snapshot put/get/delete를 이식합니다. 만료됐지만 형식상 유효한 token 검증, 요청 전 25 MiB 제한, HTTP 200 success:false 처리, account API token이 아닌 앱 token Worker ping, eventual consistency 주의를 포함합니다.",
+    "vi": "Lưu snapshot Cloudflare KV trên một key với put/get/delete: bắt token hợp lệ nhưng hết hạn, kiểm tra giới hạn 25 MiB trước request, xử lý HTTP 200 nhưng success:false, ping Worker bằng token riêng của app thay vì account API token và lưu ý eventual consistency.",
+    "zh": "移植 Cloudflare KV 单 key 快照 put/get/delete：识别已过期但格式有效的 token；请求前检查 25 MiB 上限；处理 HTTP 200 但 success:false；Worker 健康检查使用应用自身 token 而非 account API token；注明最终一致性。",
+    "yue": "移植 Cloudflare KV 單 key 快照 put/get/delete：識別已過期但格式有效嘅 token；request 前檢查 25 MiB 上限；處理 HTTP 200 但 success:false；Worker 健康檢查用 app 自己 token 而唔係 account API token；註明 eventual consistency。"
+  },
+  "integration-gemini-ai": {
+    "ko": "관리자 입력 AI API key를 PBKDF2 파생 key의 AES-256-GCM으로 저장 시 sealing하고 기존 plaintext도 읽습니다. masked 표시, {ok, ms, at} health check, truncation/safety block/rate limit/JSON parse 실패를 구분하는 Gemini/LLM wrapper를 포함합니다.",
+    "vi": "Lưu AI API key do admin nhập bằng AES-256-GCM khi nghỉ với key dẫn xuất PBKDF2, vẫn đọc plaintext cũ; hiển thị masked, health check {ok, ms, at}, wrapper Gemini/LLM phân biệt truncation, safety block, rate limit và JSON không parse được.",
+    "zh": "管理员输入的 AI API key 以 PBKDF2 派生密钥进行 AES-256-GCM 静态 sealing，同时兼容旧 plaintext；提供 masked 显示、{ok, ms, at} 健康检查，并区分 truncation、safety block、rate limit 和 JSON 无法解析。",
+    "yue": "管理員輸入嘅 AI API key 用 PBKDF2 衍生 key 做 AES-256-GCM 靜態 sealing，同時兼容舊 plaintext；提供 masked 顯示、{ok, ms, at} 健康檢查，並分清 truncation、safety block、rate limit 同 JSON 無法解析。"
+  },
+  "integration-github-backup": {
+    "ko": "GitHub repo 파일로 snapshot을 backup합니다. UTF-8 안전 base64, update용 sha 조회 및 stale sha 충돌, public repo 경고, Contents API 약 1 MB 제한, badToken/rateLimited/notFound/conflict 오류 분리를 포함합니다.",
+    "vi": "Backup snapshot vào tệp trong GitHub repo: base64 an toàn UTF-8, lấy sha để update và coi sha cũ là conflict, cảnh báo repo public, giới hạn Contents API khoảng 1 MB, tách lỗi badToken/rateLimited/notFound/conflict.",
+    "zh": "把快照备份到 GitHub repo 文件：UTF-8 安全 base64；更新前获取 sha，陈旧 sha 作为真实冲突而非静默覆盖；警告公开仓库；注明 Contents API 约 1 MB 限制；区分 badToken/rateLimited/notFound/conflict。",
+    "yue": "將快照備份到 GitHub repo 檔案：UTF-8 安全 base64；更新前取得 sha，過時 sha 當真正衝突而唔係靜默覆蓋；警告公開 repo；註明 Contents API 約 1 MB 限制；分開 badToken/rateLimited/notFound/conflict。"
+  },
+  "integration-google-drive": {
+    "ko": "task별 Google Drive 파일 교환입니다. live token 재사용 비대화형 GIS 경로와 click 안에서만 쓰는 대화형 경로, upload 중 만료 방지 margin, task별 on-demand subfolder, 단일 multipart upload, 누락 설정의 정확한 안내, notification 상대방 확인을 포함합니다.",
+    "vi": "Trao đổi Google Drive theo task: GIS token client có đường không tương tác tái dùng token còn sống và đường tương tác chỉ trong click để popup không bị chặn; margin chống hết hạn giữa upload, subfolder theo task tạo khi cần, multipart một request, báo chính xác setting thiếu và tìm counterparty cho notification.",
+    "zh": "按任务交换 Google Drive 文件：GIS token client 的非交互路径复用有效 token，交互路径仅在 click 内运行以免弹窗被拦；含上传期间防过期余量、按任务按需建子文件夹、单请求 multipart 上传、精确指出缺失设置及通知对方解析。",
+    "yue": "按任務交換 Google Drive 檔案：GIS token client 嘅非互動路徑重用有效 token，互動路徑只喺 click 入面執行避免彈窗被攔；包括上載期間防過期餘量、按任務需要先建子資料夾、單 request multipart 上載、準確指出欠缺設定同通知對方解析。"
+  },
+  "integration-webhook-connector": {
+    "ko": "동일 origin dashboard 간 BroadcastChannel bus는 자기 이벤트를 무시해 echo loop를 막고, webhook은 fire-and-forget으로 보냅니다. 대상별 URL/bearer key/event filter, 5xx만 backoff 재시도, 4xx 미재시도, timeout abort, HTTPS 강제, key 비표시·snapshot 제거를 포함합니다.",
+    "vi": "Event outbound bằng BroadcastChannel giữa dashboard cùng origin, bỏ event của chính mình để tránh echo loop, cộng webhook fire-and-forget; mỗi target có URL/bearer key/filter, chỉ retry backoff 5xx không retry 4xx, abort timeout, bắt buộc HTTPS, không render key và loại key khỏi snapshot.",
+    "zh": "出站事件：同 origin 仪表板以 BroadcastChannel 通信并忽略自身事件以防 echo loop，webhook 采用 fire-and-forget；每目标有 URL/bearer key/event filter；仅 5xx backoff 重试、4xx 不重试；含 abort 超时、强制 HTTPS、key 不渲染且从快照移除。",
+    "yue": "出站事件：同 origin 儀表板用 BroadcastChannel 通訊並忽略自己事件避免 echo loop，webhook 採用 fire-and-forget；每個 target 有 URL/bearer key/event filter；只對 5xx backoff 重試、4xx 唔重試；包括 abort timeout、強制 HTTPS、key 唔顯示並由快照移除。"
+  },
+  "platform-date-time-picker": {
+    "ko": "<input type=\"datetime-local\"> 대신 앱 언어의 월·요일, 고정 6x7 grid, 24시간제, min/max, YYYY-MM-DD로 저장해 23:59:59에 비교하는 ‘any time’ 모드를 제공하는 deadline picker입니다.",
+    "vi": "Deadline picker tự vẽ thay <input type=\"datetime-local\">: tháng/thứ theo ngôn ngữ app, grid 6x7 cố định, giờ 24h, min/max và chế độ “any time” lưu YYYY-MM-DD rồi so lúc 23:59:59.",
+    "zh": "自绘 deadline picker 替代 <input type=\"datetime-local\">：月份和星期使用应用语言、固定 6x7 网格、24 小时制、min/max，以及存为 YYYY-MM-DD 并按 23:59:59 比较的“any time”模式。",
+    "yue": "自繪 deadline picker 取代 <input type=\"datetime-local\">：月份同星期用 app 語言、固定 6x7 格、24 小時制、min/max，同埋存成 YYYY-MM-DD 並按 23:59:59 比較嘅「any time」模式。"
+  },
+  "platform-dirty-guard": {
+    "ko": "여러 독립 card 화면에서 committed baseline 대비 card별 dirty 상태와 전체 count를 추적하고, Save-all은 card별 결과를 보고하며 navigation guard와 beforeunload를 연결합니다.",
+    "vi": "Guard thay đổi chưa lưu cho nhiều card độc lập: dirty theo card so với committed baseline, tổng count cho banner, Save-all báo kết quả từng card thay vì fail cả khối, kèm navigation guard và beforeunload.",
+    "zh": "多独立卡片页面的未保存保护：按 committed baseline 跟踪每卡 dirty 状态和汇总数量；Save-all 返回逐卡结果而非整体失败；提供 navigation guard 与 beforeunload。",
+    "yue": "多個獨立 card 畫面嘅未儲存保護：按 committed baseline 追蹤每張 card 嘅 dirty 狀態同總數；Save-all 回報逐 card 結果而唔係成批失敗；提供 navigation guard 同 beforeunload。"
+  },
+  "platform-i18n-engine": {
+    "ko": "`{{var}}` 보간, 문장 중 raw key를 노출하지 않는 fallback chain, lazy language pack, 배포나 기본 dictionary 수정 없이 Settings에서 문구를 바꾸는 admin override layer를 갖춘 i18n runtime입니다.",
+    "vi": "Runtime i18n có nội suy `{{var}}`, fallback chain không in raw key giữa câu, language pack tải lười và lớp admin override cho phép sửa câu chữ trong Settings không cần deploy hay chạm dictionary gốc.",
+    "zh": "翻译 runtime 支持 `{{var}}` 插值、绝不在句中打印 raw key 的 fallback chain、懒加载 language pack，以及无需部署或改动内置 dictionary 的管理员 Settings 覆盖层。",
+    "yue": "翻譯 runtime 支援 `{{var}}` 插值、絕對唔會喺句中顯示 raw key 嘅 fallback chain、lazy language pack，同埋毋須部署或改內置 dictionary 嘅管理員 Settings 覆蓋層。"
+  },
+  "notify-sound-alerts": {
+    "ko": "4개 WebAudio chime preset과 관련성 기반 음성 알림입니다. 설정 key 부재=ON, autoplay unlock, macOS novelty voice 필터·중복 제거, 두 개 대신 한 utterance, 직원은 모든 chime을 듣되 자기 업무만 음성으로 듣는 규칙을 포함합니다.",
+    "vi": "Âm báo theo trigger với 4 preset WebAudio và giọng nói theo relevance: thiếu key nghĩa là ON, mở khóa autoplay, lọc voice novelty macOS và gộp trùng, dùng một utterance, staff nghe chime mọi việc nhưng chỉ nghe giọng cho việc của mình.",
+    "zh": "按触发器配置 4 种 WebAudio chime，并按相关性播报语音：缺少设置 key 即 ON；处理 autoplay 解锁；过滤 macOS novelty voice 并去重；只用一个 utterance；员工所有事项听提示音，但仅自己的工作听语音。",
+    "yue": "按觸發器設定 4 種 WebAudio chime，並按相關性播報語音：冇設定 key 即係 ON；處理 autoplay 解鎖；過濾 macOS novelty voice 並去重；只用一個 utterance；員工所有事項都聽提示音，但只會為自己工作聽語音。"
+  },
+  "setting-admin-notice": {
+    "ko": "table·fan-out 없이 하나의 280자 admin 공지를 setting에 저장해 모든 알림 panel 최상단에 빨간색으로 표시합니다. 만료 후 삭제하지 않고 반환만 중단하며 audit에는 앞 60자만 남깁니다.",
+    "vi": "Một admin notice 280 ký tự lưu dưới dạng setting, không table/fan-out; hiện đỏ đầu mọi notification panel, hết hạn thì chỉ ngừng trả về chứ không xóa, audit chỉ giữ 60 ký tự đầu.",
+    "zh": "单条 280 字符管理员公告存为 setting，无需表和 fan-out；红色置顶于所有通知面板；到期后仅停止返回而不删除；审计只保留前 60 字符。",
+    "yue": "單條 280 字元管理員公告存成 setting，毋須 table 同 fan-out；紅色置頂喺所有通知面板；到期後只停止回傳而唔刪除；審計只保留頭 60 字元。"
+  },
+  "setting-brand": {
+    "ko": "Settings › Brand에서 4 MB logo(raster는 256 px 축소, SVG 유지), 회사명·시스템명·tagline을 관리하며 빈 저장값은 default를 뜻합니다. draft preview, initial badge fallback, favicon/title 반영, logo byte 대신 변경 사실만 audit합니다.",
+    "vi": "Settings › Brand quản lý logo tối đa 4 MB (raster giảm 256 px, SVG giữ nguyên), tên công ty/hệ thống/tagline; giá trị lưu rỗng nghĩa là default. Có draft preview, initial badge fallback, cập nhật favicon/title và audit chỉ ghi logo đã đổi, không ghi bytes.",
+    "zh": "Settings › Brand 管理 4 MB 上限 logo（raster 缩至 256 px，SVG 原样）、公司名、系统名和 tagline；空存储值表示使用默认。含草稿预览、首字母 badge 回退、favicon/title 更新，审计只记 logo 已变更而不记字节。",
+    "yue": "Settings › Brand 管理上限 4 MB logo（raster 縮到 256 px、SVG 保持原樣）、公司名、系統名同 tagline；空儲存值代表用預設。包括草稿預覽、首字母 badge 後備、favicon/title 更新，審計只記 logo 已改而唔記 bytes。"
+  },
+  "setting-change-log": {
+    "ko": "before/after field diff, action/module/actor/date filter, 렌더된 요약 전체 검색, stable tiebreak paging, 선택·bulk delete, 삭제 전 JSON/CSV export를 제공하는 감사 이력 viewer입니다.",
+    "vi": "Viewer audit history có diff field before/after, lọc action/module/actor/date, tìm text trên summary đã render, phân trang với stable tiebreak, chọn và bulk delete, luôn đề nghị JSON/CSV export trước khi xóa.",
+    "zh": "审计历史查看器提供 before/after 字段 diff、按 action/module/actor/date 过滤、渲染摘要全文搜索、带稳定 tiebreak 的分页、选择和批量删除，并在删除前提供 JSON/CSV 导出。",
+    "yue": "審計歷史 viewer 提供 before/after 欄位 diff、按 action/module/actor/date 過濾、已 render 摘要全文搜尋、帶穩定 tiebreak 嘅分頁、選擇同批量刪除，並喺刪除前提供 JSON/CSV 匯出。"
+  },
+  "setting-daily-slots": {
+    "ko": "daily report 항목은 안정 key와 수정 가능 label, 미보고 reminder용 due hour를 가지며 첫 편집 때 seed됩니다. 삭제 전 사용 count, bulk delete, reorder, default 복원을 지원해 rename 시 기존 record를 고립시키지 않습니다.",
+    "vi": "Các ô daily report có key ổn định, label sửa được và due hour tạo nhắc “chưa báo cáo”; seed ở lần sửa đầu, đếm usage trước xóa, hỗ trợ bulk delete/reorder/restore defaults để đổi tên không làm orphan record.",
+    "zh": "日报项使用稳定 key、可编辑 label 和驱动“未报告”提醒的 due hour；首次编辑时 seed；删除前统计使用量；支持批量删除、重排和恢复默认，重命名无需迁移且不产生孤儿记录。",
+    "yue": "日報項目用穩定 key、可編輯 label 同驅動「未報告」提醒嘅 due hour；第一次編輯時 seed；刪除前統計使用量；支援批量刪除、重排同還原預設，改名毋須遷移亦唔會產生孤兒記錄。"
+  },
+  "setting-demo-mode": {
+    "ko": "demo row는 admin에게만 보이고 staff는 live data만 봅니다. 저장 timestamp에서 expiry를 파생해 닫힌 tab도 demo를 남기지 않으며 countdown, 종료 시 server purge, admin session만의 write-back을 포함합니다.",
+    "vi": "Demo/sample mode chỉ cho admin thấy hàng demo, staff luôn thấy live data; expiry suy ra từ timestamp để tab đóng không để demo tồn tại, có countdown, server purge sample khi thoát và chỉ admin session được write-back.",
+    "zh": "demo/sample 模式仅管理员可见演示行，员工始终看 live data；到期时间由存储 timestamp 推导，关闭标签也不会让 demo 残留；含倒计时、退出时服务端清除样本，且仅管理员 session 可回写。",
+    "yue": "demo/sample 模式只畀管理員睇示範資料列，員工永遠睇 live data；到期時間由已存 timestamp 推導，關閉分頁都唔會令 demo 殘留；包括倒數、退出時伺服器清除樣本，而且只有管理員 session 可寫回。"
+  },
+  "setting-font": {
+    "ko": "하나의 저장 key가 앱 전체 CSS variable을 제어하고 Default/Rounded/Serif/Compact 네 stack 모두 CJK font를 포함합니다. 미저장 live preview는 폐기되며 default는 기존 hard-coded stack과 byte-identical합니다.",
+    "vi": "Một stored key điều khiển CSS variable font toàn app; bốn stack Default/Rounded/Serif/Compact đều giữ font CJK, live preview bị bỏ nếu không save và default giống từng byte với stack hard-coded trước tính năng.",
+    "zh": "一个存储 key 驱动全应用字体 CSS variable；Default/Rounded/Serif/Compact 四套 stack 均保留 CJK 字体；未保存的实时预览会丢弃；默认值与功能前硬编码 stack 逐字节一致。",
+    "yue": "一個 stored key 驅動全 app 字體 CSS variable；Default/Rounded/Serif/Compact 四套 stack 都保留 CJK 字體；未儲存嘅即時預覽會丟棄；預設值同功能前 hard-coded stack 完全一致。"
+  },
+  "setting-language-overrides": {
+    "ko": "관리자가 언어별 UI 문구를 shipped dictionary 위 layer로 수정해 원문을 보존합니다. 빈 값·원문과 같은 값은 저장하지 않고, key와 text 검색, custom key, 언어별 clear, JSON import/export를 지원합니다.",
+    "vi": "Admin sửa UI text theo ngôn ngữ bằng lớp trên shipped dictionary để không mất gốc; giá trị trống hoặc không đổi sẽ bị xóa thay vì lưu; hỗ trợ tìm key AND text, custom key, clear từng ngôn ngữ và JSON import/export.",
+    "zh": "管理员按语言改写 UI 文本，作为内置 dictionary 上层以保留原文；空值或未变化值会删除而非存储；支持 key 与文本搜索、自定义 key、按语言清除及 JSON 导入导出。",
+    "yue": "管理員按語言改寫 UI 文字，作為內置 dictionary 上層以保留原文；空值或冇改變嘅值會刪除而唔係儲存；支援 key 同文字搜尋、自訂 key、按語言清除同 JSON 匯入匯出。"
+  },
+  "setting-perf-items": {
+    "ko": "평가 항목은 maximum과 auto rule(마감 기반 ontime, 최종 승인 기반 approved, 수동은 blank)을 가진 설정입니다. 수동 점수 clamp, 0이 아닌 pending, live maximum 기반 percentage 재계산, 항목 삭제 전 과거 점수 rescale guard를 포함합니다.",
+    "vi": "Rating items là cấu hình có maximum và auto rule (ontime từ deadline, approved từ final approval, blank để chấm tay); clamp điểm tay, pending không phải 0, tính lại percentage theo maximum hiện tại và guard trước khi xóa item làm rescale mọi điểm cũ.",
+    "zh": "评分项作为配置，每项有 maximum 与 auto rule（deadline 得出 ontime、最终审批得出 approved、空白表示手动）；手动分数 clamp；pending 不等于零；按实时 maximum 重算百分比；删除项前防护会重缩放全部历史分数。",
+    "yue": "評分項目作為設定，每項有 maximum 同 auto rule（由 deadline 得出 ontime、最終審批得出 approved、空白代表手動）；手動分數 clamp；pending 唔等於零；按即時 maximum 重算百分比；刪除項目前防護會重縮放所有舊分數。"
+  },
+  "setting-permissions": {
+    "ko": "role×module×action(read/create/update/delete) grant matrix입니다. account별 override 대신 role별 row를 쓰고, upgrade 시 기존 접근에서 first-run fallback을 파생하며, write→read, 모듈을 여는 manager=전체 CRUD, 저장 시 모든 account 재stamp를 적용합니다.",
+    "vi": "Ma trận grant role×module×action (read/create/update/delete) theo hàng role, không override từng account; first-run suy quyền từ khả năng hiện có để upgrade không mất truy cập, write kéo theo read, manager mở module có full CRUD và save sẽ re-stamp mọi account.",
+    "zh": "role×module×action（read/create/update/delete）授权矩阵，使用按角色行而非账户覆盖；首次运行从成员现有能力推导授权，避免升级丢权限；write 隐含 read；经理打开模块即完整 CRUD；保存时重新 stamp 所有账户。",
+    "yue": "role×module×action（read/create/update/delete）授權矩陣，用按角色資料列而唔係帳戶覆蓋；首次運行由成員現有能力推導授權，避免升級失去權限；write 包含 read；經理開啟模組即完整 CRUD；儲存時重新 stamp 所有帳戶。"
+  },
+  "setting-sidebar-menu": {
+    "ko": "draft에서 모듈을 화살표로 reorder·rename·hide한 뒤 MENU_ORDER + MENU_LABELS + MENUS 한 patch로 저장합니다. admin 전용 모듈은 숨길 수 없고 rename이 빈 값 또는 기본명과 같으면 override를 제거합니다.",
+    "vi": "Điều khiển sidebar trên draft: reorder module bằng mũi tên, rename, hide rồi ghi một patch MENU_ORDER + MENU_LABELS + MENUS; module admin-only không được ẩn, rename trống hoặc bằng tên gốc sẽ tự xóa override.",
+    "zh": "sidebar 控制在草稿中用上下箭头重排、重命名和隐藏模块，再以一个 MENU_ORDER + MENU_LABELS + MENUS patch 写入；admin-only 模块不可隐藏；重命名为空或等于内置名称时清除覆盖。",
+    "yue": "sidebar 控制喺草稿用上下箭嘴重排、改名同隱藏模組，再以一個 MENU_ORDER + MENU_LABELS + MENUS patch 寫入；admin-only 模組唔可以隱藏；改名為空或同內置名稱一樣時清除覆蓋。"
+  },
+  "setting-staff-master": {
+    "ko": "다른 모듈이 code로 참조하는 직원 master로 login account와 분리되고 account.empCode로만 연결됩니다. Task-ID initial 자동 생성, report용 inline base64 서명, 삭제 대신 비활성화, 마지막 admin·자기 자신 삭제 금지와 account 선삭제 guard를 포함합니다.",
+    "vi": "Staff master được module khác tham chiếu bằng code, tách khỏi login account và chỉ nối qua account.empCode; tự sinh initials Task-ID, chữ ký inline base64 cho report, deactivate thay delete, guard không xóa admin cuối/ chính mình và phải xóa account trước record.",
+    "zh": "员工主数据供其他模块按 code 引用，与登录账户分离，仅通过 account.empCode 关联；自动生成 Task-ID 首字母、报告用 inline base64 签名；以停用代替删除；禁止删除最后一名管理员或自己，并要求先删账户再删记录。",
+    "yue": "員工主資料畀其他模組按 code 引用，同登入帳戶分開，只透過 account.empCode 連結；自動產生 Task-ID 簡稱、報告用 inline base64 簽名；用停用代替刪除；禁止刪最後一個管理員或自己，並要求先刪帳戶再刪記錄。"
+  },
+  "setting-team-roles": {
+    "ko": "Staff master Team dropdown의 수정 가능 enum입니다. 첫 편집 seed, alias map으로 legacy 값 유지, 사용 중 retired 값 선택 유지, 사용 중 team 강제 없이는 삭제 거부, rename 시 record migration을 제공합니다.",
+    "vi": "Enum team sửa được cho dropdown Staff master: seed khi sửa lần đầu, alias map giữ legacy value đọc được, retired value vẫn chọn được khi còn record dùng, từ chối xóa team đang dùng trừ khi force và migrate record khi rename.",
+    "zh": "Staff master Team 下拉框的可编辑 enum：首次编辑时 seed；alias map 保持旧值可读；仍被记录使用的退役值继续可选；未 force 时拒绝删除使用中的团队；重命名时迁移记录。",
+    "yue": "Staff master Team 下拉選單嘅可編輯 enum：首次編輯時 seed；alias map 保持舊值可讀；仍有記錄使用嘅退役值繼續可選；未 force 時拒絕刪除使用中團隊；改名時遷移記錄。"
+  },
+  "setting-timezone": {
+    "ko": "짧은 IANA zone allow-list와 검증된 ±720분 nudge를 제공하며 clamp하지 않습니다. ICT/ICT+5m/KST−30m label과 변경이 Task ID, header clock, report date, daily reminder, deadline 비교에 미치는 범위를 명시합니다.",
+    "vi": "Time zone setting dùng allow-list ngắn IANA + nudge ±720 phút được validate, không âm thầm clamp; hiển thị label ICT/ICT+5m/KST−30m và liệt kê tác động lên Task ID, header clock, ngày report, reminder daily slot, so deadline.",
+    "zh": "时区设置使用简短 IANA zone allow-list 与经验证的 ±720 分钟 nudge，而非静默 clamp；显示 ICT/ICT+5m/KST−30m 短标签，并列出会影响 Task ID、header 时钟、报告日期、日报提醒和 deadline 比较。",
+    "yue": "時區設定用精簡 IANA zone allow-list 同經驗證嘅 ±720 分鐘 nudge，而唔係靜默 clamp；顯示 ICT/ICT+5m/KST−30m 短標籤，並列出會影響 Task ID、header 時鐘、報告日期、日報提醒同 deadline 比較。"
+  },
+  "setting-video-guide": {
+    "ko": "‘Video User Guide’ URL 또는 최대 200 MB upload 설정입니다. YouTube/Vimeo/Loom privacy embed parser, 작은 attachment 제한을 우회한 Storage upload, 실패 시 기존 영상을 보존하는 upload→repoint→delete 순서, view별 새 signed URL을 포함합니다.",
+    "vi": "Setting “Video User Guide” nhận URL hoặc upload tối đa 200 MB: parser YouTube/Vimeo/Loom sang privacy embed, Storage upload bỏ qua giới hạn attachment nhỏ, thứ tự upload→repoint→delete để save lỗi không mất video đang chạy và signed URL mới mỗi lượt xem.",
+    "zh": "“Video User Guide”设置支持 URL 或最大 200 MB 上传：识别 YouTube/Vimeo/Loom 并生成隐私 embed；Storage 上传绕过小附件限制；采用 upload→repoint→delete 顺序，保存失败不丢当前视频；每次查看生成新 signed URL。",
+    "yue": "「Video User Guide」設定支援 URL 或最多 200 MB 上載：識別 YouTube/Vimeo/Loom 並產生私隱 embed；Storage 上載繞過細附件限制；採用 upload→repoint→delete 次序，儲存失敗都唔會失去現有影片；每次查看產生新 signed URL。"
+  },
+  "shell-layout-switch": {
+    "ko": "sidebar↔topbar 전환을 html[data-layout]에 저장하고 desktop collapse도 유지합니다. mobile drawer와 별도 top-bar drawer를 두며 viewport가 rail button 의미를 결정해 stuck scrim·매 click collapse를 방지합니다.",
+    "vi": "Chuyển sidebar↔topbar bằng mode lưu trên html[data-layout], lưu cả desktop collapse; có mobile drawer và top-bar drawer riêng, viewport quyết định nghĩa của rail button để tránh scrim kẹt hoặc rail collapse mỗi lần click menu.",
+    "zh": "sidebar↔topbar 布局模式持久化到 html[data-layout]，并保存桌面折叠状态；移动 drawer 与 top-bar drawer 分离；由 viewport 决定 rail button 含义，避免 scrim 卡住或每次菜单点击都折叠。",
+    "yue": "sidebar↔topbar 版面模式持久化到 html[data-layout]，並儲存桌面收合狀態；mobile drawer 同 top-bar drawer 分開；由 viewport 決定 rail button 意義，避免 scrim 卡住或每次選單 click 都收合。"
+  },
+  "shell-sidebar-nav": {
+    "ko": "sidebar·permission matrix·router를 함께 구동하는 module registry입니다. admin 저장 순서 뒤에 새 모듈 배치, rename, adminOnly→master switch→role read grant 3단계 gate, unread badge, landing module, route guard, version badge를 포함합니다.",
+    "vi": "Module registry chung cho sidebar, permission matrix và router: ưu tiên thứ tự admin đã lưu rồi module mới; hỗ trợ rename, gate 3 bước adminOnly→master switch→role read grant, unread badge, landing module, route guard và version badge.",
+    "zh": "同时驱动 sidebar、权限矩阵和 router 的模块 registry：先用管理员保存顺序，新模块追加其后；支持重命名、adminOnly→master switch→role read grant 三级可见门控、未读 badge、landing module、route guard 与版本 badge。",
+    "yue": "同時驅動 sidebar、權限矩陣同 router 嘅模組 registry：先用管理員已存次序，新模組排喺後面；支援改名、adminOnly→master switch→role read grant 三級可見閘門、未讀 badge、landing module、route guard 同版本 badge。"
+  },
+  "shell-toast-modal": {
+    "ko": "반복 toast를 쌓지 않고 counter로 dedupe하며 severity별 duration을 씁니다. focus 복원·Escape binding이 있는 modal stack, scrim/Escape에서도 항상 resolve되는 Promise confirm, Tab focus trap을 제공합니다.",
+    "vi": "Primitive toast/modal/confirm: toast lặp được dedupe thành counter, duration theo severity; modal stack khôi phục focus và bind Escape; confirm Promise luôn settle kể cả scrim/Escape; có Tab focus trap.",
+    "zh": "toast/modal/confirm 基础组件：重复 toast 去重为计数器而非堆叠，并按 severity 设时长；modal stack 恢复焦点并绑定 Escape；Promise confirm 即使点击 scrim 或 Escape 也始终 settle；提供 Tab 焦点陷阱。",
+    "yue": "toast/modal/confirm 基礎元件：重複 toast 去重成計數器而唔係堆疊，並按 severity 設時長；modal stack 還原焦點同綁定 Escape；Promise confirm 即使撳 scrim 或 Escape 都一定 settle；提供 Tab 焦點陷阱。"
+  }
+}
