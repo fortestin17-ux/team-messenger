@@ -101,13 +101,13 @@ test('printing is refused for staff and when unsupported', async () => {
 
 test('printHtml builds a complete document in a hidden iframe', async () => {
   const h = mk();
-  const r = await h.api.printHtml('<h1>Report</h1>', { documentTitle: 'LUVIA_YS_2026-10', styles: '.x{color:red}' });
+  const r = await h.api.printHtml('<h1>Report</h1>', { documentTitle: 'ACME_2026-10', styles: '.x{color:red}' });
   assert.equal(r.ok, true);
   const frame = h.doc.body.children[0];
   const html = frame.contentDocument.written;
   assert.match(html, /^<!doctype html>/);
   assert.match(html, /<meta charset="utf-8">/);
-  assert.match(html, /<title>LUVIA_YS_2026-10<\/title>/);
+  assert.match(html, /<title>ACME_2026-10<\/title>/);
   assert.match(html, /page-break-inside: avoid/);
   assert.match(html, /\.x\{color:red\}/);
   assert.match(html, /<h1>Report<\/h1>/);

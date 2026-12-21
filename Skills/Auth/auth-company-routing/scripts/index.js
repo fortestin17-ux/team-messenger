@@ -21,7 +21,7 @@ export const SELECT_COMPANY_PATH = '/select-company';
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,62}$/;
 const COMPANY_PATH_RE = /^\/c\/([^/]+)(?:\/.*)?$/;
 
-/** Lower-cased, validated, or `null`. Case is normalised so `/c/Messengertour` works. */
+/** Lower-cased, validated, or `null`. Case is normalised so `/c/Acme` works. */
 export function readSlug(value) {
   const slug = String(value ?? '').trim().toLowerCase();
   return SLUG_RE.test(slug) ? slug : null;

@@ -41,7 +41,7 @@ disagree:
 | `decide(userId, pathname)` | the table above |
 | `slugOf` `pathOf` `urlOf` | `companySlugFromPath` / `companyPath` / `companyUrl` |
 | `chooserLinks(companies, origin)` | `/select-company` rows — plain links, not buttons |
-| `canonicalise(location, history)` | `/c/Messengertour` → `/c/acme`, no reload |
+| `canonicalise(location, history)` | `/c/Acme` → `/c/acme`, no reload |
 | `switchTo(slug, location)` | **full page load** — see §5.2 |
 | `scopedKey(key, workspaceId)` / `COMPANY_SCOPED_KEYS` / `SHARED_KEYS` | storage scoping |
 
@@ -67,7 +67,7 @@ are deliberately shared — nobody wants a different theme per company.
    subscriptions open on the old workspace and a cache that looks right until it does not.
 3. **A chooser made of buttons.** `/select-company` uses plain `<a href="/c/slug">` links,
    so middle-click and bookmarking work — and so the landing is a real page load.
-4. **Case in the path.** `/c/Messengertour` is valid and canonicalised to lower case, because
+4. **Case in the path.** `/c/Acme` is valid and canonicalised to lower case, because
    the database CHECK stores lower-case slugs.
 5. **`decodeURIComponent` throwing** on a malformed `%` sequence takes the boot path with
    it; it is caught and treated as "no slug".

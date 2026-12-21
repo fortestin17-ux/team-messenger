@@ -14,7 +14,7 @@ const mk = (memberships = {}, companies = []) => createCompanyRouter({
 
 test('the path parser accepts only valid slugs', () => {
   assert.equal(companySlugFromPath('/c/acme'), 'acme');
-  assert.equal(companySlugFromPath('/c/Messengertour'), 'acme');      // case normalised
+  assert.equal(companySlugFromPath('/c/Acme'), 'acme');      // case normalised
   assert.equal(companySlugFromPath('/c/messenger/tasks'), 'messenger');    // deeper path
   assert.equal(companySlugFromPath('/'), null);
   assert.equal(companySlugFromPath(SELECT_COMPANY_PATH), null);
@@ -76,7 +76,7 @@ test('the chooser offers real links', () => {
 test('canonicalise lower-cases without reloading, and no-ops when already canonical', () => {
   const calls = [];
   const history = { state: { a: 1 }, replaceState: (s, t, u) => calls.push(u) };
-  const r = mk().canonicalise({ pathname: '/c/Messengertour', search: '?q=1', hash: '#tasks' }, history);
+  const r = mk().canonicalise({ pathname: '/c/Acme', search: '?q=1', hash: '#tasks' }, history);
   assert.equal(r, '/c/acme');
   assert.deepEqual(calls, ['/c/acme?q=1#tasks']);
   assert.equal(mk().canonicalise({ pathname: '/c/acme' }, history), null);

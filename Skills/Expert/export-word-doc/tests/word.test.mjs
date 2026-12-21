@@ -89,8 +89,8 @@ test('download creates a blob, clicks, then revokes on the NEXT tick', async () 
 
 test('the export is audited by file name only', () => {
   const h = mk();
-  h.api.download('<p>x</p>', { fileName: 'LUVIA_YS_2026-10.doc' });
-  assert.deepEqual([h.audits[0].module, h.audits[0].after], ['export', 'LUVIA_YS_2026-10.doc']);
+  h.api.download('<p>x</p>', { fileName: 'ACME_2026-10.doc' });
+  assert.deepEqual([h.audits[0].module, h.audits[0].after], ['export', 'ACME_2026-10.doc']);
 });
 
 test('exporting is ops-only and matches the PDF gate', () => {
